@@ -1,0 +1,116 @@
+{
+  "name": "code-analyzer",
+  "displayName": "Code Analyzer - AI Project Understanding",
+  "description": "Analyse automatique de projets avec résumés IA et graphes de dépendances",
+  "version": "1.0.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "code analysis",
+    "ai",
+    "dependencies",
+    "project understanding",
+    "documentation"
+  ],
+  "activationEvents": [
+    "onCommand:code-analyzer.analyzeProject",
+    "onCommand:code-analyzer.analyzeCurrentFile",
+    "onCommand:code-analyzer.showDependencyGraph"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code-analyzer.analyzeProject",
+        "title": "Code Analyzer: Analyser tout le projet",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "code-analyzer.analyzeCurrentFile",
+        "title": "Code Analyzer: Analyser le fichier actuel",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "code-analyzer.showDependencyGraph",
+        "title": "Code Analyzer: Afficher le graphe de dépendances",
+        "icon": "$(graph-line)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "code-analyzer.analyzeProject",
+          "group": "navigation",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "code-analyzer.analyzeCurrentFile",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "code-analyzer.analyzeProject"
+        },
+        {
+          "command": "code-analyzer.analyzeCurrentFile"
+        },
+        {
+          "command": "code-analyzer.showDependencyGraph"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Analyzer",
+      "properties": {
+        "codeAnalyzer.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Clé API Anthropic pour les résumés IA (optionnel)",
+          "scope": "application"
+        },
+        "codeAnalyzer.excludeDirs": {
+          "type": "array",
+          "default": [
+            "node_modules",
+            "dist",
+            "build",
+            ".git",
+            "out"
+          ],
+          "description": "Dossiers à exclure de l'analyse",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/vsce": "^2.19.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.1.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "typescript": "^5.1.0"
+  }
+}
